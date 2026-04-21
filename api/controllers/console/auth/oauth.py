@@ -13,6 +13,7 @@ from extensions.ext_database import db
 from libs.datetime_utils import naive_utc_now
 from libs.helper import extract_remote_ip
 from libs.oauth import GitHubOAuth, GoogleOAuth, OAuthUserInfo
+from libs.oauth_generic import GenericOAuth2Provider
 from libs.token import (
     set_access_token_to_cookie,
     set_csrf_token_to_cookie,
@@ -50,6 +51,24 @@ def get_oauth_providers():
             )
 
         OAUTH_PROVIDERS = {"github": github_oauth, "google": google_oauth}
+
+        if (
+            dify_config.GENERIC_OAUTH_CLIENT_ID
+            and dify_config.GENERIC_OAUTH_CLIENT_SECRET
+            and dify_config.GENERIC_OAUTH_AUTHORIZATION_URL
+            and dify_config.GENERIC_OAUTH_TOKEN_URL
+            and dify_config.GENERIC_OAUTH_USERINFO_URL
+        ):
+            OAUTH_PROVIDERS["generic"] = GenericOAuth2Provider(
+                client_id=dify_config.GENERIC_OAUTH_CLIENT_ID,
+                client_secret=dify_config.GENERIC_OAUTH_CLIENT_SECRET,
+                redirect_uri=dify_config.CONSOLE_API_URL + "/console/api/oauth/authorize/generic",
+                authorization_url=dify_config.GENERIC_OAUTH_AUTHORIZATION_URL,
+                token_url=dify_config.GENERIC_OAUTH_TOKEN_URL,
+                userinfo_url=dify_config.GENERIC_OAUTH_USERINFO_URL,
+                provider_name=dify_config.GENERIC_OAUTH_PROVIDER_NAME,
+            )
+
         return OAUTH_PROVIDERS
 
 

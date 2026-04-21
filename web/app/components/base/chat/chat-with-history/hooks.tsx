@@ -185,7 +185,7 @@ export const useChatWithHistory = (installedAppInfo?: InstalledApp) => {
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   })
-  const { data: appChatListData, isLoading: appChatListDataLoading } = useShareChatList({
+  const { data: appChatListData, isLoading: appChatListDataLoading, isError: appChatListIsError } = useShareChatList({
     conversationId: chatShouldReloadKey,
     appSourceType,
     appId,
@@ -194,6 +194,11 @@ export const useChatWithHistory = (installedAppInfo?: InstalledApp) => {
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   })
+  // Clear stale conversation_id from localStorage when the conversation no longer exists (GitHub issue #34731)
+  useEffect(() => {
+    if (appChatListIsError && currentConversationId)
+      handleConversationIdInfoChange('')
+  }, [appChatListIsError, currentConversationId, handleConversationIdInfoChange])
   const invalidateShareConversations = useInvalidateShareConversations()
   const [clearChatList, setClearChatList] = useState(false)
   const [isResponding, setIsResponding] = useState(false)

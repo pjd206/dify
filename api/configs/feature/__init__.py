@@ -839,6 +839,36 @@ class AuthConfig(BaseSettings):
         default=None,
     )
 
+    GENERIC_OAUTH_CLIENT_ID: str | None = Field(
+        description="Generic OAuth2 client ID for custom OAuth provider (e.g., Tianji SSO)",
+        default=None,
+    )
+
+    GENERIC_OAUTH_CLIENT_SECRET: str | None = Field(
+        description="Generic OAuth2 client secret for custom OAuth provider",
+        default=None,
+    )
+
+    GENERIC_OAUTH_AUTHORIZATION_URL: str | None = Field(
+        description="OAuth2 authorization endpoint URL (e.g., https://tianji.fangpian999.com/admin/sso/authorize)",
+        default=None,
+    )
+
+    GENERIC_OAUTH_TOKEN_URL: str | None = Field(
+        description="OAuth2 token endpoint URL (e.g., https://tianji.fangpian999.com/admin/sso/token)",
+        default=None,
+    )
+
+    GENERIC_OAUTH_USERINFO_URL: str | None = Field(
+        description="OAuth2 userinfo endpoint URL (e.g., https://tianji.fangpian999.com/admin/sso/userinfo)",
+        default=None,
+    )
+
+    GENERIC_OAUTH_PROVIDER_NAME: str = Field(
+        description="Display name for the generic OAuth2 provider (shown on login button)",
+        default="SSO",
+    )
+
     ACCESS_TOKEN_EXPIRE_MINUTES: PositiveInt = Field(
         description="Expiration time for access tokens in minutes",
         default=60,
@@ -1292,6 +1322,10 @@ class LoginConfig(BaseSettings):
     )
     ENABLE_SOCIAL_OAUTH_LOGIN: bool = Field(
         description="whether to enable github/google oauth login",
+        default=False,
+    )
+    ENABLE_GENERIC_OAUTH_LOGIN: bool = Field(
+        description="whether to enable generic OAuth2 provider login (e.g., Tianji SSO)",
         default=False,
     )
     EMAIL_CODE_LOGIN_TOKEN_EXPIRY_MINUTES: PositiveInt = Field(

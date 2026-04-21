@@ -57,8 +57,8 @@ const NormalForm = () => {
       if (message) {
         toast.error(message)
       }
-      setAllMethodsAreDisabled(!systemFeatures.enable_social_oauth_login && !systemFeatures.enable_email_code_login && !systemFeatures.enable_email_password_login && !systemFeatures.sso_enforced_for_signin)
-      setShowORLine((systemFeatures.enable_social_oauth_login || systemFeatures.sso_enforced_for_signin) && (systemFeatures.enable_email_code_login || systemFeatures.enable_email_password_login))
+      setAllMethodsAreDisabled(!systemFeatures.enable_social_oauth_login && !systemFeatures.enable_generic_oauth_login && !systemFeatures.enable_email_code_login && !systemFeatures.enable_email_password_login && !systemFeatures.sso_enforced_for_signin)
+      setShowORLine((systemFeatures.enable_social_oauth_login || systemFeatures.enable_generic_oauth_login || systemFeatures.sso_enforced_for_signin) && (systemFeatures.enable_email_code_login || systemFeatures.enable_email_password_login))
       updateAuthType(systemFeatures.enable_email_password_login ? 'password' : 'code')
       if (isInviteLink) {
         const checkRes = await invitationCheck({
@@ -169,7 +169,7 @@ const NormalForm = () => {
             )}
         <div className="relative">
           <div className="mt-6 flex flex-col gap-3">
-            {systemFeatures.enable_social_oauth_login && <SocialAuth />}
+            {(systemFeatures.enable_social_oauth_login || systemFeatures.enable_generic_oauth_login) && <SocialAuth enableGenericOAuth={systemFeatures.enable_generic_oauth_login} />}
             {systemFeatures.sso_enforced_for_signin && (
               <div className="w-full">
                 <SSOAuth protocol={systemFeatures.sso_enforced_for_signin_protocol} />

@@ -131,6 +131,12 @@ export const useShareChatList = (params: ShareChatListParams, options: ShareQuer
     // back to a conversation. This fixes issue where recent messages don't appear
     // until switching away and back again (GitHub issue #30378).
     staleTime: 0,
+    // Do not retry on 404 — stale conversation_id causes infinite loop (GitHub issue #34731)
+    retry: (failureCount, error: any) => {
+      if (error?.status === 404 || error?.response?.status === 404)
+        return false
+      return failureCount < 3
+    },
   })
 }
 

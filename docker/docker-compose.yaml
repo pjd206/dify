@@ -5,8 +5,8 @@
 # ==================================================================
 
 x-shared-env: &shared-api-worker-env
-  CONSOLE_API_URL: ${CONSOLE_API_URL:-}
-  CONSOLE_WEB_URL: ${CONSOLE_WEB_URL:-}
+  CONSOLE_API_URL: ${CONSOLE_API_URL:-http://localhost}
+  CONSOLE_WEB_URL: ${CONSOLE_WEB_URL:-http://localhost}
   SERVICE_API_URL: ${SERVICE_API_URL:-}
   TRIGGER_URL: ${TRIGGER_URL:-http://localhost}
   APP_API_URL: ${APP_API_URL:-}
@@ -118,6 +118,17 @@ x-shared-env: &shared-api-worker-env
   CELERY_TASK_ANNOTATIONS: ${CELERY_TASK_ANNOTATIONS:-null}
   WEB_API_CORS_ALLOW_ORIGINS: ${WEB_API_CORS_ALLOW_ORIGINS:-*}
   CONSOLE_CORS_ALLOW_ORIGINS: ${CONSOLE_CORS_ALLOW_ORIGINS:-*}
+  # 天玑 SSO
+  ENABLE_SOCIAL_OAUTH_LOGIN: ${ENABLE_SOCIAL_OAUTH_LOGIN:-false}
+  ENABLE_GENERIC_OAUTH_LOGIN: ${ENABLE_GENERIC_OAUTH_LOGIN:-false}
+  GENERIC_OAUTH_CLIENT_ID: ${GENERIC_OAUTH_CLIENT_ID:-}
+  GENERIC_OAUTH_CLIENT_SECRET: ${GENERIC_OAUTH_CLIENT_SECRET:-}
+  GENERIC_OAUTH_AUTHORIZATION_URL: ${GENERIC_OAUTH_AUTHORIZATION_URL:-}
+  GENERIC_OAUTH_TOKEN_URL: ${GENERIC_OAUTH_TOKEN_URL:-}
+  GENERIC_OAUTH_USERINFO_URL: ${GENERIC_OAUTH_USERINFO_URL:-}
+  GENERIC_OAUTH_PROVIDER_NAME: ${GENERIC_OAUTH_PROVIDER_NAME:-SSO}
+  ALLOW_REGISTER: ${ALLOW_REGISTER:-true}
+  ALLOW_CREATE_WORKSPACE: ${ALLOW_CREATE_WORKSPACE:-true}
   COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
   NEXT_PUBLIC_COOKIE_DOMAIN: ${NEXT_PUBLIC_COOKIE_DOMAIN:-}
   NEXT_PUBLIC_SOCKET_URL: ${NEXT_PUBLIC_SOCKET_URL:-ws://localhost}
@@ -742,7 +753,7 @@ services:
 
   # API service
   api:
-    image: langgenius/dify-api:1.13.3
+    image: dify-api-tianji:1.13.3
     restart: always
     environment:
       # Use the shared environment variables.
@@ -790,7 +801,7 @@ services:
   # worker service
   # The Celery worker for processing all queues (dataset, workflow, mail, etc.)
   worker:
-    image: langgenius/dify-api:1.13.3
+    image: dify-api-tianji:1.13.3
     restart: always
     environment:
       # Use the shared environment variables.
@@ -836,7 +847,7 @@ services:
   # worker_beat service
   # Celery beat for scheduling periodic tasks.
   worker_beat:
-    image: langgenius/dify-api:1.13.3
+    image: dify-api-tianji:1.13.3
     restart: always
     environment:
       # Use the shared environment variables.
@@ -873,7 +884,7 @@ services:
 
   # Frontend web application.
   web:
-    image: langgenius/dify-web:1.13.3
+    image: dify-web-tianji:1.13.3
     restart: always
     environment:
       CONSOLE_API_URL: ${CONSOLE_API_URL:-}

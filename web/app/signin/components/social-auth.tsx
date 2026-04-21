@@ -8,6 +8,7 @@ import style from '../page.module.css'
 
 type SocialAuthProps = {
   disabled?: boolean
+  enableGenericOAuth?: boolean
 }
 
 export default function SocialAuth(props: SocialAuthProps) {
@@ -23,38 +24,54 @@ export default function SocialAuth(props: SocialAuthProps) {
   }
   return (
     <>
-      <div className="w-full">
-        <a href={getOAuthLink('/oauth/login/github')}>
-          <Button
-            disabled={props.disabled}
-            className="w-full"
-          >
-            <>
-              <span className={
-                cn(style.githubIcon, 'mr-2 h-5 w-5')
-              }
-              />
-              <span className="truncate leading-normal">{t('withGitHub', { ns: 'login' })}</span>
-            </>
-          </Button>
-        </a>
-      </div>
-      <div className="w-full">
-        <a href={getOAuthLink('/oauth/login/google')}>
-          <Button
-            disabled={props.disabled}
-            className="w-full"
-          >
-            <>
-              <span className={
-                cn(style.googleIcon, 'mr-2 h-5 w-5')
-              }
-              />
-              <span className="truncate leading-normal">{t('withGoogle', { ns: 'login' })}</span>
-            </>
-          </Button>
-        </a>
-      </div>
+      {!props.enableGenericOAuth && (
+        <>
+          <div className="w-full">
+            <a href={getOAuthLink('/oauth/login/github')}>
+              <Button
+                disabled={props.disabled}
+                className="w-full"
+              >
+                <>
+                  <span className={
+                    cn(style.githubIcon, 'mr-2 h-5 w-5')
+                  }
+                  />
+                  <span className="truncate leading-normal">{t('withGitHub', { ns: 'login' })}</span>
+                </>
+              </Button>
+            </a>
+          </div>
+          <div className="w-full">
+            <a href={getOAuthLink('/oauth/login/google')}>
+              <Button
+                disabled={props.disabled}
+                className="w-full"
+              >
+                <>
+                  <span className={
+                    cn(style.googleIcon, 'mr-2 h-5 w-5')
+                  }
+                  />
+                  <span className="truncate leading-normal">{t('withGoogle', { ns: 'login' })}</span>
+                </>
+              </Button>
+            </a>
+          </div>
+        </>
+      )}
+      {props.enableGenericOAuth && (
+        <div className="w-full">
+          <a href={getOAuthLink('/oauth/login/generic')}>
+            <Button
+              disabled={props.disabled}
+              className="w-full"
+            >
+              <span className="truncate leading-normal">{t('withGenericOAuth', { ns: 'login' })}</span>
+            </Button>
+          </a>
+        </div>
+      )}
     </>
   )
 }
